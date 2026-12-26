@@ -481,9 +481,7 @@ header.scrolled{box-shadow:0 10px 32px rgba(23,23,27,.16)}
 .has-mega.open .mega-toggle svg{transform:rotate(180deg)}
 .mega{position:absolute;left:50%;top:calc(100% + 12px);width:min(940px,94vw);transform:translate(-50%,10px);background:#fffdf7;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px rgba(23,23,27,.22);padding:1.8rem;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;z-index:96;text-align:left}
 .has-mega.open .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
-@media(hover:hover) and (min-width:901px){
-  .has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
-}
+/* mega menu opens via JS (clinic pattern) so link click / Esc / toggle always close it */
 .mega-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;gap:var(--space-lg)}
 .mega h3{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;margin-bottom:.8rem}
 .mega ul{display:block;list-style:none}
@@ -655,6 +653,37 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
 .lightbox{touch-action:pan-y}
 .lb-box{transition:transform .25s ease;will-change:transform}
 .lb-swipe-hint{color:#c9bee8;font-weight:700;font-size:.82rem;margin-top:.45rem}
+
+/* ===== Live-check fixes: above-the-fold hero, lighter photo, compact cookie ===== */
+.ticker-track{padding:.3rem 0}
+.ticker-track span{font-size:.8rem}
+.nav{padding:.45rem 0}
+.logo-mark{width:44px;height:44px;border-radius:13px}
+.hero{min-height:calc(100svh - 92px)}
+.hero-mesh{background:radial-gradient(720px 460px at 88% 8%,rgba(139,122,196,.16),transparent 62%),radial-gradient(640px 440px at 4% 92%,rgba(224,160,10,.12),transparent 60%),linear-gradient(100deg,rgba(16,16,20,.80) 8%,rgba(23,23,27,.60) 42%,rgba(23,23,27,.24) 72%,rgba(23,23,27,.12))}
+.hero-inner{padding:clamp(1.5rem,4.5vh,3.2rem) 0 clamp(3.4rem,7vh,5rem)}
+.hero h1{font-size:clamp(2.3rem,min(6vw,10.5vh),4.6rem);margin:.9rem 0 .7rem}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:#fff}
+.hero-ctas{margin:1.3rem 0 1.1rem}
+.hero .btn-gold{padding:.85rem 1.8rem;font-size:1rem}
+.cookie{width:min(300px,calc(100vw - 32px));padding:.7rem .85rem;gap:.5rem}
+.cookie p{font-size:.82rem;line-height:1.45}
+.cookie .acts .btn,.cookie .decline{padding:.45rem .8rem;font-size:.85rem}
+@media(max-height:700px){
+  .hero-badge{padding:.38rem .95rem;font-size:.8rem}
+  .hero-trust span{padding:.34rem .8rem;font-size:.82rem}
+  .scroll-hint{display:none}
+  .glass-card{padding:.75rem 1rem}
+}
+@media(max-width:900px){.hero-inner{padding:2rem 0 5.2rem}}
+
+@media(max-width:620px){
+  .hero h1{font-size:2.05rem}
+  .hero p.lead{font-size:.98rem}
+  .hero-badge{font-size:.74rem;padding:.34rem .8rem}
+  .hero-ctas{gap:.6rem}
+  .hero-ctas .btn{padding:.7rem 1.15rem;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -2070,7 +2099,7 @@ $("#cookieDecline").addEventListener("click",function(){setCookieChoice("decline
   var saved=null;
   try{saved=localStorage.getItem(COOKIE_KEY);}catch(e){}
   if(!saved){
-    setTimeout(function(){$("#cookieBanner").classList.add("show")},900);
+    setTimeout(function(){$("#cookieBanner").classList.add("show")},2600);
   }
 })();
 
@@ -2138,7 +2167,11 @@ if(megaToggle&&megaItem){
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&megaItem.classList.contains("open")){closeMega();megaToggle.focus();}
   });
-  $$("#megaMenu a").forEach(function(a){
+  if(window.matchMedia("(pointer:fine)").matches){
+    megaItem.addEventListener("pointerenter",function(){if(window.innerWidth>900){megaItem.classList.add("open");megaToggle.setAttribute("aria-expanded","true");}});
+    megaItem.addEventListener("pointerleave",function(){if(window.innerWidth>900){closeMega();}});
+  }
+  $$("#megaItem a").forEach(function(a){
     a.addEventListener("click",function(){
       closeMega();
       var level=a.getAttribute("data-level");
