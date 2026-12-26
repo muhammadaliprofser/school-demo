@@ -719,6 +719,93 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
   .cookie{flex-wrap:wrap;gap:.45rem .7rem;padding:.5rem .8rem}
   .cookie p{flex:1 1 100%;font-size:.78rem}
 }
+
+/* ===== UI micro-interactions (magnetic, squash, pill glide, hold, progress, search, skeleton, orbit, tilt, liquid heart) ===== */
+/* 1 Magnetic CTA */
+.magnetic{transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .18s,background .2s}
+.magnetic.mag-active{transition:transform .12s ease-out,box-shadow .18s,background .2s}
+/* 2 Toggle squash */
+.theme-toggle.squash{animation:toggleSquash .55s cubic-bezier(.3,1.6,.4,1)}
+@keyframes toggleSquash{0%{transform:scale(1,1)}30%{transform:scale(1.28,.68)}55%{transform:scale(.82,1.22)}75%{transform:scale(1.1,.92)}100%{transform:scale(1,1)}}
+/* 3 Tab pill glide */
+.chips{position:relative}
+.chip{position:relative;z-index:1}
+.chip-pill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--navy);box-shadow:0 10px 22px rgba(23,23,27,.3);transition:transform .45s cubic-bezier(.3,1.25,.35,1),width .45s cubic-bezier(.3,1.25,.35,1),height .45s cubic-bezier(.3,1.25,.35,1),opacity .25s;pointer-events:none;opacity:0}
+.chips.pill-ready .chip-pill{opacity:1}
+.chips.pill-ready .chip.on{background:transparent;border-color:transparent;box-shadow:none}
+html[data-theme="dark"] .chip-pill{background:var(--gold)}
+/* 4 Hold to confirm */
+.del-btn{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
+.del-btn .hold-fill{position:absolute;inset:0;z-index:-1;background:#b3402e;transform:scaleX(0);transform-origin:left center}
+.del-btn .hold-label{position:relative;z-index:1;transition:color .2s}
+.del-btn.holding{color:#fff;border-color:#b3402e}
+.del-btn.holding .hold-fill{transform:scaleX(1);transition:transform .9s linear}
+.del-btn.hold-reset .hold-fill{transform:scaleX(0);transition:transform .25s ease}
+/* 5 Button to progress + success tick */
+.btn{overflow:hidden}
+.btn .btn-progress-bar{position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(26,20,5,.55);border-radius:0 4px 4px 0}
+.btn.btn-progress .btn-progress-bar{animation:btnProgressFill .72s ease-out forwards}
+@keyframes btnProgressFill{0%{width:4%}55%{width:68%}100%{width:96%}}
+.btn.btn-success{background:#276b43!important;color:#fff!important;box-shadow:0 10px 24px rgba(39,107,67,.35)}
+.btn .tick-pop{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#276b43;font-weight:900;animation:tickPop .45s cubic-bezier(.3,1.8,.4,1) both}
+@keyframes tickPop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+/* 6 Search expand */
+.search-box{width:min(230px,100%);min-width:0;transition:width .5s cubic-bezier(.3,1.2,.35,1),border-color .2s,box-shadow .2s}
+.search-box.expanded{width:min(345px,100%)}
+.search-toggle{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--lav-bg);display:grid;place-items:center;transition:transform .3s,background .2s}
+.search-toggle:hover{transform:scale(1.1) rotate(-8deg);background:var(--lav)}
+.search-box input{min-width:0}
+@media(max-width:620px){.search-box{width:100%}.search-box.expanded{width:100%}}
+/* 7 Skeleton handoff */
+.gallery-grid .skl{transition:opacity .3s ease,transform .3s ease}
+.gallery-grid.skl-fading .skl{opacity:0;transform:scale(.985)}
+.g-item.handoff{animation:skeletonHandoff .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--hi,0)*55ms)}
+@keyframes skeletonHandoff{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* 8 Radial / orbit quick-action menu */
+.float-actions{right:18px;bottom:86px}
+.orbit{position:relative;width:62px;height:62px}
+.orbit-main{position:absolute;right:0;bottom:0;width:62px;height:62px;border-radius:50%;border:2px solid rgba(244,200,78,.7);background:var(--navy);color:var(--gold2);display:grid;place-items:center;box-shadow:0 16px 34px rgba(0,0,0,.38);transition:transform .35s cubic-bezier(.3,1.4,.4,1),background .2s;z-index:3}
+.orbit-main:hover{transform:scale(1.06)}
+.orbit-main svg{transition:transform .4s cubic-bezier(.3,1.4,.4,1)}
+.orbit.open .orbit-main{background:var(--gold);color:#1a1405}
+.orbit.open .orbit-main svg{transform:rotate(135deg)}
+.orbit-item{position:absolute;right:4px;bottom:4px;z-index:2;display:inline-flex;align-items:center;gap:.5rem;font-weight:900;font-size:.9rem;padding:.72rem 1.15rem;border-radius:999px;color:#fff;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.32);opacity:0;pointer-events:none;transform:translate(0,0) scale(.55);transition:transform .45s cubic-bezier(.3,1.45,.4,1),opacity .3s}
+.orbit-item svg{flex:none}
+.orbit-item.oi-apply{background:var(--gold);color:#1a1405}
+.orbit-item.oi-wa{background:#1b8a46}
+.orbit-item.oi-call{background:var(--navy);border:1.5px solid rgba(244,200,78,.55)}
+.orbit.open .orbit-item{opacity:1;pointer-events:auto}
+.orbit.open .oi-apply{transform:translate(-118px,-6px) scale(1);transition-delay:.02s}
+.orbit.open .oi-wa{transform:translate(-96px,-74px) scale(1);transition-delay:.09s}
+.orbit.open .oi-call{transform:translate(-22px,-122px) scale(1);transition-delay:.16s}
+.orbit-item:hover{filter:brightness(1.08)}
+@media(max-width:620px){
+  .float-actions{bottom:92px;right:14px}
+  .orbit.open .oi-apply{transform:translate(-104px,-4px) scale(1)}
+  .orbit.open .oi-wa{transform:translate(-84px,-68px) scale(1)}
+  .orbit.open .oi-call{transform:translate(-16px,-114px) scale(1)}
+}
+/* 9 Consistent tilt */
+.tilt{transform-style:preserve-3d}
+.tilt.tilting{transition:transform .12s ease-out,box-shadow .3s;z-index:2}
+/* 10 Liquid heart favourite */
+.fav-btn{position:absolute;left:14px;top:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,251,243,.65);background:rgba(16,16,20,.55);backdrop-filter:blur(8px);display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.6,.4,1),background .2s}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn:active{transform:scale(.92)}
+.fav-btn .liquid-fill{transform:translateY(25px);transition:transform .65s cubic-bezier(.3,1.1,.4,1)}
+.fav-btn.saved{background:rgba(255,251,243,.92)}
+.fav-btn.saved .liquid-fill{transform:translateY(1px)}
+.fav-btn .heart-outline{fill:none;stroke:#fff;stroke-width:2;transition:stroke .25s}
+.fav-btn.saved .heart-outline{stroke:#8a6108}
+.fav-btn.pop{animation:heartPop .5s cubic-bezier(.3,1.8,.4,1)}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .magnetic,.chip-pill,.search-box,.orbit-item,.orbit-main,.fav-btn .liquid-fill{transition:none!important}
+  .theme-toggle.squash,.g-item.handoff,.fav-btn.pop,.btn .tick-pop{animation:none!important}
+  .btn.btn-progress .btn-progress-bar{animation:none;width:96%}
+  .del-btn.holding .hold-fill{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -820,7 +907,7 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
         <h1>Strong Foundation.<br><span class="hl">Bright Future.</span><br><span class="hl2">One Campus.</span></h1>
         <p class="lead">From Playgroup to Matric, we combine caring teachers, daily concept-based learning and regular parent updates — so your child grows in marks, confidence and character.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="#admissions">Apply Online
+          <a class="btn btn-gold magnetic" href="#admissions">Apply Online
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost-light" href="#classes">Explore Classes</a>
           <a class="btn btn-ghost-light" href="tel:+923001234567">Call: 0300-1234567</a>
@@ -1185,10 +1272,10 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
   <section class="section mesh-sec" id="classFinder">
     <div class="wrap">
       <div class="finder-bar reveal">
-        <label class="search-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5e4fa3" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <div class="search-box" id="searchBox">
+          <button class="search-toggle" id="searchToggle" type="button" aria-expanded="false" aria-label="Expand class search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5e4fa3" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
           <input type="search" id="classSearch" placeholder="Search class… e.g. Matric, KG, Academy" aria-label="Search classes">
-        </label>
+        </div>
         <div class="chips" id="levelChips" role="group" aria-label="Filter by level">
           <button class="chip on" data-level="all">All Levels</button>
           <button class="chip" data-level="early">Early Years</button>
@@ -1545,12 +1632,20 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
 </footer>
 
 <div class="float-actions">
-  <a class="float-btn call-btn" href="tel:+923001234567" aria-label="Call the school (sample number)">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
-    <span>Call Now</span></a>
-  <a class="float-btn wa-btn" href="https://wa.me/923001234567?text=Hello%2C%20I%20would%20like%20information%20about%20admissions%2C%20please." target="_blank" rel="noopener" aria-label="Chat on WhatsApp (sample number)">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
-    <span>WhatsApp</span></a>
+  <div class="orbit" id="orbitMenu">
+    <a class="orbit-item oi-call" href="tel:+923001234567" aria-label="Call the school (sample number)" tabindex="-1">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      <span>Call</span></a>
+    <a class="orbit-item oi-wa" href="https://wa.me/923001234567?text=Hello%2C%20I%20would%20like%20information%20about%20admissions%2C%20please." target="_blank" rel="noopener" aria-label="Chat on WhatsApp (sample number)" tabindex="-1">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+      <span>WhatsApp</span></a>
+    <a class="orbit-item oi-apply" href="#admissions" aria-label="Apply online for admission" tabindex="-1">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+      <span>Apply</span></a>
+    <button class="orbit-main" id="orbitToggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Open quick actions: Call, WhatsApp and Apply">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
 </div>
 <button id="toTopBtn" type="button" aria-label="Back to top">↑</button>
 
@@ -1714,16 +1809,19 @@ if(hero&&!reduced&&window.matchMedia("(pointer:fine)").matches){
   }
 }
 
-/* ---------- Card tilt on hover (bounded, eases back) ---------- */
+/* ---------- Card tilt on hover: one consistent angle on every main card ---------- */
+$$(".why-card,.result-card,.card.teacher,.step,.mini-card,.tl-item").forEach(function(el){el.classList.add("tilt");});
 if(!reduced&&window.matchMedia("(pointer:fine)").matches){
   $$(".tilt").forEach(function(card){
+    card.addEventListener("pointerenter",function(){card.classList.add("tilting");});
     card.addEventListener("pointermove",function(e){
+      if(e.pointerType==="touch"){return;}
       var r=card.getBoundingClientRect();
       var px=(e.clientX-r.left)/r.width-0.5;
       var py=(e.clientY-r.top)/r.height-0.5;
-      card.style.transform="perspective(900px) rotateY("+(px*7).toFixed(2)+"deg) rotateX("+(-py*7).toFixed(2)+"deg) translateY(-9px)";
+      card.style.transform="perspective(900px) rotateY("+(px*6).toFixed(2)+"deg) rotateX("+(-py*6).toFixed(2)+"deg) translateY(-8px)";
     });
-    card.addEventListener("pointerleave",function(){card.style.transform="";});
+    card.addEventListener("pointerleave",function(){card.classList.remove("tilting");card.style.transform="";});
   });
 }
 
@@ -1876,10 +1974,17 @@ GALLERY.forEach(function(item){
   galleryGrid.appendChild(sk);
 });
 function buildGallery(){
+if(!reduced&&galleryGrid.querySelector(".skl")&&!galleryGrid.classList.contains("skl-fading")){
+  galleryGrid.classList.add("skl-fading");
+  setTimeout(buildGallery,300);
+  return;
+}
+galleryGrid.classList.remove("skl-fading");
 galleryGrid.innerHTML="";galleryGrid.removeAttribute("aria-busy");
 GALLERY.forEach(function(item,i){
   var btn=document.createElement("button");
-  btn.type="button";btn.className="g-item reveal "+item.cls;
+  btn.type="button";btn.className="g-item handoff "+item.cls;
+  btn.style.setProperty("--hi",String(i));
   btn.setAttribute("aria-label","View photo: "+item.cap);
   btn.setAttribute("data-gid",item.id);
   btn.draggable=window.innerWidth>900;
@@ -1983,12 +2088,42 @@ function renderEnquiries(){
     d.textContent="Parent: "+item.parent+" · "+item.phone+(item.age?" · Age "+item.age:"")+" · "+item.when;
     left.appendChild(t);left.appendChild(d);
     var del=document.createElement("button");
-    del.type="button";del.className="del-btn";del.textContent="Delete";
-    del.setAttribute("aria-label","Delete enquiry for "+item.student);
-    del.addEventListener("click",function(){
-      var arr=loadList(ENQ_KEY);arr.splice(idx,1);saveList(ENQ_KEY,arr);
-      renderEnquiries();toast("Enquiry deleted.","info");
-    });
+    del.type="button";del.className="del-btn";
+    del.innerHTML='<span class="hold-fill" aria-hidden="true"></span><span class="hold-label">Hold to Delete</span>';
+    del.setAttribute("aria-label","Press and hold to delete enquiry for "+item.student);
+    del.title="Press and hold to delete";
+    (function(delBtn,index){
+      var holdTimer=null;
+      function cancelHold(){
+        if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+        if(delBtn.classList.contains("holding")){
+          delBtn.classList.remove("holding");
+          delBtn.classList.add("hold-reset");
+          setTimeout(function(){delBtn.classList.remove("hold-reset");},260);
+        }
+      }
+      function startHold(e){
+        if(e&&e.type==="keydown"&&(e.repeat||(e.key!=="Enter"&&e.key!==" "))){return;}
+        if(e&&e.type==="keydown"){e.preventDefault();}
+        if(holdTimer){return;}
+        delBtn.classList.remove("hold-reset");
+        delBtn.classList.add("holding");
+        holdTimer=setTimeout(function(){
+          holdTimer=null;
+          var arr=loadList(ENQ_KEY);arr.splice(index,1);saveList(ENQ_KEY,arr);
+          renderEnquiries();toast("Enquiry deleted.","info");
+        },900);
+      }
+      delBtn.addEventListener("pointerdown",startHold);
+      delBtn.addEventListener("pointerup",cancelHold);
+      delBtn.addEventListener("pointerleave",cancelHold);
+      delBtn.addEventListener("pointercancel",cancelHold);
+      delBtn.addEventListener("keydown",startHold);
+      delBtn.addEventListener("keyup",cancelHold);
+      delBtn.addEventListener("blur",cancelHold);
+      delBtn.addEventListener("click",function(e){e.preventDefault();});
+      delBtn.addEventListener("contextmenu",function(e){e.preventDefault();});
+    })(del,idx);
     row.appendChild(left);row.appendChild(del);
     box.appendChild(row);
   });
@@ -2153,12 +2288,18 @@ $("#yearNow").textContent=String(new Date().getFullYear());
 function setBtnLoading(btn,label){
   if(!btn){return;}
   btn.dataset.label=btn.innerHTML;btn.disabled=true;btn.setAttribute("aria-busy","true");
-  btn.innerHTML='<span class="spinner" aria-hidden="true"></span> '+label;
+  btn.classList.remove("btn-success");btn.classList.add("btn-progress");
+  btn.innerHTML='<span class="spinner" aria-hidden="true"></span> '+label+'<span class="btn-progress-bar" aria-hidden="true"></span>';
 }
 function clearBtnLoading(btn){
   if(!btn){return;}
-  btn.disabled=false;btn.removeAttribute("aria-busy");
-  if(btn.dataset.label){btn.innerHTML=btn.dataset.label;delete btn.dataset.label;}
+  btn.removeAttribute("aria-busy");
+  btn.classList.remove("btn-progress");btn.classList.add("btn-success");
+  btn.innerHTML='<span class="tick-pop" aria-hidden="true">\u2713</span> Done';
+  setTimeout(function(){
+    btn.disabled=false;btn.classList.remove("btn-success");
+    if(btn.dataset.label){btn.innerHTML=btn.dataset.label;delete btn.dataset.label;}
+  },reduced?500:1200);
 }
 
 /* ---------- Theme toggle: light / dark, saved (features 6 + 19) ---------- */
@@ -2178,6 +2319,11 @@ applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"
 var themeToggleBtn=$("#themeToggle");
 if(themeToggleBtn){
   themeToggleBtn.addEventListener("click",function(){
+    if(!reduced){
+      themeToggleBtn.classList.remove("squash");
+      void themeToggleBtn.offsetWidth;
+      themeToggleBtn.classList.add("squash");
+    }
     var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     applyTheme(next,true);
     toast(next==="dark"?"Dark mode on.":"Light mode on.");
@@ -2401,6 +2547,129 @@ enableSwipe(lightbox,function(dir){
 });
 enableSwipe($("#testiBox"),function(dir){
   showTesti(testiIdx+dir);restartTesti();
+});
+
+
+/* ---------- Micro-interactions: magnetic, pill glide, search expand, orbit, liquid heart ---------- */
+/* 1 Magnetic main CTA (desktop fine pointer only) */
+if(!reduced&&window.matchMedia("(pointer:fine)").matches){
+  $$(".magnetic").forEach(function(el){
+    var host=el.closest(".hero")||el.parentElement;
+    host.addEventListener("pointermove",function(e){
+      if(e.pointerType==="touch"){return;}
+      var r=el.getBoundingClientRect();
+      var cx=r.left+r.width/2,cy=r.top+r.height/2;
+      var dx=e.clientX-cx,dy=e.clientY-cy;
+      var dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<170){
+        el.classList.add("mag-active");
+        var pull=0.28*(1-dist/170)+0.08;
+        el.style.transform="translate("+(dx*pull).toFixed(1)+"px,"+(dy*pull).toFixed(1)+"px)";
+      }else{
+        el.classList.remove("mag-active");el.style.transform="";
+      }
+    });
+    host.addEventListener("pointerleave",function(){el.classList.remove("mag-active");el.style.transform="";});
+  });
+}
+/* 3 Tab pill glide on the class-finder filter chips */
+var chipsBox=$("#levelChips");
+if(chipsBox){
+  var pill=document.createElement("span");
+  pill.className="chip-pill";pill.setAttribute("aria-hidden","true");
+  chipsBox.insertBefore(pill,chipsBox.firstChild);
+  function movePill(){
+    var on=$(".chip.on",chipsBox);
+    if(!on||!on.offsetWidth){return;}
+    pill.style.width=on.offsetWidth+"px";
+    pill.style.height=on.offsetHeight+"px";
+    pill.style.transform="translate("+on.offsetLeft+"px,"+on.offsetTop+"px)";
+    chipsBox.classList.add("pill-ready");
+  }
+  $$(".chip",chipsBox).forEach(function(chip){chip.addEventListener("click",function(){requestAnimationFrame(movePill);});});
+  ["#finderReset","#noClassReset"].forEach(function(sel){
+    var b=$(sel);if(b){b.addEventListener("click",function(){requestAnimationFrame(movePill);});}
+  });
+  window.addEventListener("resize",movePill);
+  window.addEventListener("hashchange",function(){setTimeout(movePill,60);setTimeout(movePill,350);});
+  setTimeout(movePill,60);
+}
+/* 6 Search expand */
+var searchBox=$("#searchBox"),searchToggle=$("#searchToggle");
+if(searchBox&&searchToggle&&classSearch){
+  function setSearchExpanded(open,focus){
+    searchBox.classList.toggle("expanded",open);
+    searchToggle.setAttribute("aria-expanded",open?"true":"false");
+    searchToggle.setAttribute("aria-label",open?"Collapse class search":"Expand class search");
+    if(open&&focus){classSearch.focus();}
+  }
+  searchToggle.addEventListener("click",function(){
+    setSearchExpanded(!searchBox.classList.contains("expanded"),true);
+  });
+  classSearch.addEventListener("focus",function(){setSearchExpanded(true,false);});
+  classSearch.addEventListener("blur",function(){
+    if(!classSearch.value.trim()){setSearchExpanded(false,false);}
+  });
+}
+/* 8 Radial / orbit quick-action menu */
+var orbit=$("#orbitMenu"),orbitToggle=$("#orbitToggle");
+if(orbit&&orbitToggle){
+  var orbitItems=$$(".orbit-item",orbit);
+  function setOrbit(open){
+    orbit.classList.toggle("open",open);
+    orbitToggle.setAttribute("aria-expanded",open?"true":"false");
+    orbitToggle.setAttribute("aria-label",open?"Close quick actions":"Open quick actions: Call, WhatsApp and Apply");
+    orbitItems.forEach(function(a){a.tabIndex=open?0:-1;});
+  }
+  orbitToggle.addEventListener("click",function(e){
+    e.stopPropagation();
+    setOrbit(!orbit.classList.contains("open"));
+  });
+  orbitItems.forEach(function(a){a.addEventListener("click",function(){setOrbit(false);});});
+  document.addEventListener("click",function(e){
+    if(orbit.classList.contains("open")&&!orbit.contains(e.target)){setOrbit(false);}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&orbit.classList.contains("open")){setOrbit(false);orbitToggle.focus();}
+  });
+}
+/* 10 Liquid heart favourite on class cards, saved in localStorage */
+var FAV_KEY="noor-demo-favourite-classes";
+var favList=loadList(FAV_KEY);
+$$(".class-card").forEach(function(card,i){
+  var photo=$(".photo",card),titleEl=$("h3",card);
+  if(!photo||!titleEl){return;}
+  var name=titleEl.textContent.trim();
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="fav-btn";
+  var clipId="heartClip"+i;
+  btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'
+    +'<defs><clipPath id="'+clipId+'"><path d="M12 21s-7.5-4.9-10-9.2C.4 8.6 2.3 4.9 5.7 4.9c2 0 3.4 1.1 4.3 2.4.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.7 3.7 6.9C19.5 16.1 12 21 12 21z"/></clipPath></defs>'
+    +'<g clip-path="url(#'+clipId+')"><g class="liquid-fill">'
+    +'<path d="M0 3 Q3 1 6 3 T12 3 T18 3 T24 3 V26 H0 Z" fill="#e0a00a"/>'
+    +'<path d="M0 4.6 Q3 2.8 6 4.6 T12 4.6 T18 4.6 T24 4.6 V26 H0 Z" fill="#8b7ac4" opacity=".55"/>'
+    +'</g></g>'
+    +'<path class="heart-outline" d="M12 21s-7.5-4.9-10-9.2C.4 8.6 2.3 4.9 5.7 4.9c2 0 3.4 1.1 4.3 2.4.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.7 3.7 6.9C19.5 16.1 12 21 12 21z" stroke-linejoin="round"/>'
+    +'</svg>';
+  function paintFav(){
+    var saved=favList.indexOf(name)>-1;
+    btn.classList.toggle("saved",saved);
+    btn.setAttribute("aria-pressed",saved?"true":"false");
+    btn.setAttribute("aria-label",saved?("Remove "+name+" from favourites"):("Save "+name+" to favourites"));
+    btn.title=saved?"Saved to favourites":"Save to favourites";
+  }
+  paintFav();
+  btn.addEventListener("click",function(){
+    var at=favList.indexOf(name);
+    if(at>-1){favList.splice(at,1);toast(name+" removed from favourites.","info");}
+    else{favList.push(name);toast(name+" saved to favourites.");}
+    saveList(FAV_KEY,favList);
+    paintFav();
+    if(!reduced){
+      btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");
+    }
+  });
+  photo.appendChild(btn);
 });
 
 /* ---------- Init ---------- */
