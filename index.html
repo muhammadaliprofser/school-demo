@@ -684,6 +684,41 @@ html[data-theme="dark"] .gallery-hint b{color:var(--lav)}
   .hero-ctas{gap:.6rem}
   .hero-ctas .btn{padding:.7rem 1.15rem;font-size:.92rem}
 }
+
+/* ===== Live-check fix 2: compact hero (570px fold) + slim cookie strip ===== */
+.cookie{left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;flex-direction:row;align-items:center;gap:.9rem;padding:.45rem 1.1rem}
+.cookie p{flex:1;font-size:.82rem;line-height:1.35}
+.cookie .acts{flex:none}
+.cookie .acts .btn,.cookie .decline{flex:none;padding:.42rem 1rem;font-size:.85rem}
+@media(max-height:760px){
+  .ticker-track{padding:.16rem 0}
+  .ticker-track span{font-size:.76rem}
+  .nav{padding:.3rem 0}
+  .logo-mark{width:38px;height:38px;border-radius:11px}
+  .logo{font-size:1rem}
+  .theme-toggle{width:38px;height:38px}
+  .hero{min-height:calc(100svh - 68px)}
+  .hero-inner{padding:1rem 0 2.4rem}
+  .hero-badge{padding:.3rem .85rem;font-size:.76rem}
+  .hero h1{font-size:clamp(2rem,min(5vw,8.2vh),3.4rem);line-height:1.05;margin:.55rem 0 .45rem}
+  .hero p.lead{font-size:.98rem;line-height:1.45;max-width:560px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero-ctas{margin:.9rem 0 .7rem;gap:.7rem}
+  .hero-ctas .btn,.hero .btn-gold{padding:.68rem 1.35rem;font-size:.95rem;min-height:44px}
+  .hero-trust{gap:.45rem}
+  .hero-trust span{padding:.28rem .7rem;font-size:.8rem}
+  .glass-card{padding:.55rem .85rem;border-radius:16px}
+  .glass-card .big{font-size:1.25rem}
+  .gc-fee{display:none}
+  .gc-results{top:12%}
+  .gc-adm{bottom:9%}
+  .gc-adm .ic{width:36px;height:36px}
+  .hero-wave svg{height:42px}
+  .scroll-hint{display:none}
+}
+@media(max-width:620px){
+  .cookie{flex-wrap:wrap;gap:.45rem .7rem;padding:.5rem .8rem}
+  .cookie p{flex:1 1 100%;font-size:.78rem}
+}
 </style>
 </head>
 <body>
